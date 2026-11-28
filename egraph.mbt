@@ -509,7 +509,7 @@ pub fn[L : ENode + Hash + Eq] EGraph::rebuild(self : EGraph[L]) -> Unit {
       let seen : @hashset.HashSet[L] = @hashset.HashSet([])
       for node in eclass.nodes {
         let canonical = ENode::map_children(node, child => self.find(child))
-        if seen.add_and_check(canonical) {
+        if seen.insert_and_check(canonical) {
           new_nodes.push(canonical)
         }
       }
@@ -642,7 +642,7 @@ pub fn[L : ENode + ENodeRepr] EGraph::search(
   let visited : @hashset.HashSet[Id] = @hashset.HashSet([])
   for id, _ in self.classes {
     let canonical_id = self.find(id)
-    if !visited.add_and_check(canonical_id) {
+    if !visited.insert_and_check(canonical_id) {
       continue
     }
     let substs = self.ematch(pattern, canonical_id)
@@ -1330,7 +1330,7 @@ fn[L, D] AnalyzedEGraph::canonical_class_ids(
   let seen : @hashset.HashSet[Id] = @hashset.HashSet([])
   for id, _ in self.egraph.classes {
     let canonical = self.find(id)
-    if seen.add_and_check(canonical) {
+    if seen.insert_and_check(canonical) {
       ids.push(canonical)
     }
   }

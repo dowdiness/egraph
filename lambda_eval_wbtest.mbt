@@ -103,7 +103,7 @@ fn fv_union(
   src : @hashset.HashSet[String],
 ) -> Unit {
   for x in src {
-    dst.add(x)
+    dst.insert(x)
   }
 }
 
@@ -117,7 +117,7 @@ fn fv_add_except(
 ) -> Unit {
   for y in src {
     if y != exclude {
-      dst.add(y)
+      dst.insert(y)
     }
   }
 }
@@ -219,7 +219,7 @@ fn subst_and_eval_analysis() -> Analysis[LambdaLang, EvalState] {
       match node {
         LNum(n) => val = Some(VInt(n))
         LBool(b) => val = Some(VBool(b))
-        LVar(x) => fv.add(x)
+        LVar(x) => fv.insert(x)
         LAdd(a, b) => {
           let da = get_data(a)
           let db = get_data(b)
@@ -294,7 +294,7 @@ fn subst_and_eval_analysis() -> Analysis[LambdaLang, EvalState] {
       let fv : @hashset.HashSet[String] = @hashset.HashSet([])
       for x in a.fv {
         if b.fv.contains(x) {
-          fv.add(x)
+          fv.insert(x)
         }
       }
       let val = match (a.val, b.val) {
