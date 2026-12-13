@@ -65,10 +65,7 @@ test "optimize: let binding preserved (let-inlining is future work)" {
     @ast.Term::Bop(Plus, @ast.Term::Var("x"), @ast.Term::Var("x")),
   )
   let result = @lambda-opt.optimize(term)
-  inspect(
-    result,
-    content="Module([(\"x\", Int(2))], Bop(Plus, Var(\"x\"), Var(\"x\")))",
-  )
+  assert_eq(result, term)
 }
 
 ///|
