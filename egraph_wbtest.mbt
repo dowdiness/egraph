@@ -323,13 +323,15 @@ test "parse deeply nested" {
 }
 
 ///|
-test "panic parse rejects trailing input" {
-  ignore(Pat::parse("(Add ?x ?y) extra"))
+test "parse rejects trailing input" {
+  let result = Ok(Pat::parse("(Add ?x ?y) extra")) catch { error => Err(error) }
+  assert_true(result is Err(Failure("unexpected trailing input")))
 }
 
 ///|
-test "panic parse rejects invalid token in child position" {
-  ignore(Pat::parse("(Add , ?x)"))
+test "parse rejects invalid token in child position" {
+  let result = Ok(Pat::parse("(Add , ?x)")) catch { error => Err(error) }
+  assert_true(result is Err(Failure("expected identifier")))
 }
 
 // ── Derived method tests ──
