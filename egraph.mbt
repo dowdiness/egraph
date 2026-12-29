@@ -706,11 +706,11 @@ pub fn[L : ENodeRepr + ENode + Hash + Eq] EGraph::instantiate(
 
 ///|
 /// A rewrite rule: lhs pattern → rhs pattern.
-pub struct Rewrite {
-  priv name : String
-  priv lhs : Pat
-  priv rhs : Pat
-  priv condition : ((Subst) -> Bool)?
+struct Rewrite {
+  name : String
+  lhs : Pat
+  rhs : Pat
+  condition : ((Subst) -> Bool)?
 }
 
 ///|
@@ -943,11 +943,11 @@ impl Show for StopReason with fn output(self, logger) {
 /// Wraps an e-graph and runs rewrite rules until saturation or a limit.
 /// `roots` are Ids of interest (e.g., the expression to optimize) —
 /// currently for bookkeeping, future use in extraction after saturation.
-pub struct Runner[L] {
-  priv egraph : EGraph[L]
-  priv _roots : Array[Id]
-  priv iter_limit : Int32
-  priv node_limit : Int32
+struct Runner[L] {
+  egraph : EGraph[L]
+  _roots : Array[Id]
+  iter_limit : Int32
+  node_limit : Int32
 }
 
 ///|
