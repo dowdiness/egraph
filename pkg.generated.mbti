@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "dowdiness/egraph"
 
 import {
@@ -108,13 +108,9 @@ pub struct RecExpr[L] {
 }
 pub fn[L] RecExpr::root(Self[L]) -> L
 
-pub struct Rewrite {
-  // private fields
-}
+type Rewrite
 
-pub struct Runner[L] {
-  // private fields
-}
+type Runner[L]
 pub fn[L] Runner::new(EGraph[L], roots? : Array[Id], iter_limit? : Int32, node_limit? : Int32) -> Self[L]
 pub fn[L : ENode + ENodeRepr + Hash + Eq] Runner::run(Self[L], Array[Rewrite]) -> StopReason
 
